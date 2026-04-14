@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:a4j="http://richfaces.org/a4j">
+<h:head>
+    <title>Submit Form</title>
+    <h:outputStylesheet library="css" name="app.css" />
+</h:head>
+<h:body>
+    <f:metadata>
+        <f:event type="preRenderView" listener="#{submissionBean.onLoad}" />
+    </f:metadata>
+
+    <div class="page-shell">
+        <h:form>
+            <h:button value="Back to Dashboard" outcome="landing.xhtml" />
+        </h:form>
+
+        <rich:panel header="Submit Form" style="margin-top:20px;">
+            <h:messages globalOnly="true" styleClass="message-box" />
+
+            <h:form>
+                <div class="field-row">
+                    <h:outputLabel for="subject" value="Subject" styleClass="label" />
+                    <h:inputText id="subject" value="#{submissionBean.subject}" required="true" styleClass="wide-input" />
+                </div>
+
+                <div class="field-row">
+                    <h:outputLabel for="category" value="Category" styleClass="label" />
+                    <h:selectOneMenu id="category" value="#{submissionBean.category}" styleClass="wide-input">
+                        <f:selectItem itemValue="GENERAL" itemLabel="General" />
+                        <f:selectItem itemValue="PROFILE" itemLabel="Profile Update" />
+                        <f:selectItem itemValue="SUPPORT" itemLabel="Support" />
+                        <f:selectItem itemValue="REQUEST" itemLabel="Request" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="field-row">
+                    <h:outputLabel for="priority" value="Priority" styleClass="label" />
+                    <h:selectOneMenu id="priority" value="#{submissionBean.priority}" styleClass="wide-input">
+                        <f:selectItem itemValue="LOW" itemLabel="Low" />
+                        <f:selectItem itemValue="MEDIUM" itemLabel="Medium" />
+                        <f:selectItem itemValue="HIGH" itemLabel="High" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="field-row">
+                    <h:outputLabel for="details" value="Details" styleClass="label" />
+                    <h:inputTextarea id="details" value="#{submissionBean.details}" required="true" rows="8" styleClass="wide-input" />
+                </div>
+
+                <a4j:commandButton value="Submit" action="#{submissionBean.submit}" render="@all" />
+            </h:form>
+        </rich:panel>
+    </div>
+</h:body>
+</html>

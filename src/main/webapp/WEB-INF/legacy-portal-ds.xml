@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<datasources xmlns="http://www.jboss.org/ironjacamar/schema">
+    <datasource jndi-name="java:jboss/datasources/LegacyPortalDS"
+                pool-name="LegacyPortalDS"
+                enabled="true"
+                use-java-context="true">
+        <connection-url>jdbc:oracle:thin:@localhost:1521/XEPDB1</connection-url>
+        <driver>oracle</driver>
+        <security>
+            <user-name>legacy_portal</user-name>
+            <password>legacy_portal</password>
+        </security>
+        <validation>
+            <check-valid-connection-sql>SELECT 1 FROM DUAL</check-valid-connection-sql>
+            <validate-on-match>true</validate-on-match>
+            <background-validation>false</background-validation>
+        </validation>
+        <timeout>
+            <blocking-timeout-millis>5000</blocking-timeout-millis>
+            <idle-timeout-minutes>5</idle-timeout-minutes>
+        </timeout>
+        <statement>
+            <prepared-statement-cache-size>32</prepared-statement-cache-size>
+            <share-prepared-statements>true</share-prepared-statements>
+        </statement>
+    </datasource>
+
+    <drivers>
+        <driver name="oracle" module="com.oracle.ojdbc">
+            <driver-class>oracle.jdbc.OracleDriver</driver-class>
+        </driver>
+    </drivers>
+</datasources>

@@ -1,0 +1,11 @@
+target/
+*.log
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+*.war
+*.ear
+*.jar
+Thumbs.db

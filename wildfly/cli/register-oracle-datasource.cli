@@ -1,0 +1,25 @@
+# Run with:
+# jboss-cli.bat --connect --file=register-oracle-datasource.cli
+
+module add --name=com.oracle.ojdbc --resources=ojdbc8.jar --dependencies=javax.api,javax.transaction.api
+
+/subsystem=datasources/jdbc-driver=oracle:add(
+    driver-name=oracle,
+    driver-module-name=com.oracle.ojdbc,
+    driver-class-name=oracle.jdbc.OracleDriver
+)
+
+/subsystem=datasources/data-source=LegacyPortalDS:add(
+    jndi-name=java:jboss/datasources/LegacyPortalDS,
+    driver-name=oracle,
+    connection-url=jdbc:oracle:thin:@localhost:1521/XEPDB1,
+    user-name=legacy_portal,
+    password=legacy_portal,
+    enabled=true,
+    min-pool-size=5,
+    max-pool-size=20,
+    validate-on-match=true,
+    background-validation=false,
+    check-valid-connection-sql="SELECT 1 FROM DUAL",
+    blocking-timeout-wait-millis=5000
+)

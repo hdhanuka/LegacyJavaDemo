@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #edf1f5;
+    margin: 0;
+    color: #213547;
+}
+
+.page-shell {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 16px 32px;
+}
+
+.page-title {
+    margin-bottom: 18px;
+}
+
+.toolbar {
+    margin-bottom: 20px;
+}
+
+.field-row {
+    margin-bottom: 12px;
+}
+
+.label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.wide-input {
+    width: 100%;
+}
+
+.message-box {
+    margin-bottom: 16px;
+}

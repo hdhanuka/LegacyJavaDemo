@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:a4j="http://richfaces.org/a4j">
+<h:head>
+    <title>Legacy Portal Login</title>
+    <h:outputStylesheet library="css" name="app.css" />
+</h:head>
+<h:body>
+    <div class="page-shell">
+        <h1 class="page-title">Legacy Portal</h1>
+
+        <rich:panel header="Sign In">
+            <h:messages globalOnly="true" styleClass="message-box" />
+
+            <h:form>
+                <div class="field-row">
+                    <h:outputLabel for="username" value="Username" styleClass="label" />
+                    <h:inputText id="username" value="#{loginBean.username}" required="true" styleClass="wide-input" />
+                </div>
+
+                <div class="field-row">
+                    <h:outputLabel for="password" value="Password" styleClass="label" />
+                    <h:inputSecret id="password" value="#{loginBean.password}" required="true" styleClass="wide-input" />
+                </div>
+
+                <a4j:commandButton value="Sign In" action="#{loginBean.login}" render="@all" />
+            </h:form>
+        </rich:panel>
+
+        <rich:panel header="Demo Credentials" style="margin-top:20px;">
+            <h:outputText value="Username: demo | Password: demo123" />
+        </rich:panel>
+    </div>
+</h:body>
+</html>

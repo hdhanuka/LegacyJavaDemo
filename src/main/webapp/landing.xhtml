@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich">
+<h:head>
+    <title>Legacy Portal Dashboard</title>
+    <h:outputStylesheet library="css" name="app.css" />
+</h:head>
+<h:body>
+    <f:metadata>
+        <f:event type="preRenderView" listener="#{loginBean.ensureAuthenticated}" />
+    </f:metadata>
+
+    <div class="page-shell">
+        <div class="toolbar">
+            <h:form>
+                <h:button value="Submit New Form" outcome="submit.xhtml" />
+                <h:commandButton value="Logout" action="#{loginBean.logout}" style="margin-left:8px;" />
+            </h:form>
+        </div>
+
+        <rich:panel header="Welcome">
+            <h2>Welcome, #{loginBean.currentUser.fullName}</h2>
+            <h:panelGrid columns="2" columnClasses="label,value">
+                <h:outputText value="Username" />
+                <h:outputText value="#{loginBean.currentUser.username}" />
+
+                <h:outputText value="Email" />
+                <h:outputText value="#{loginBean.currentUser.email}" />
+
+                <h:outputText value="Role" />
+                <h:outputText value="#{loginBean.currentUser.roleName}" />
+
+                <h:outputText value="Created" />
+                <h:outputText value="#{loginBean.currentUser.createdAt}">
+                    <f:convertDateTime pattern="yyyy-MM-dd HH:mm" />
+                </h:outputText>
+            </h:panelGrid>
+        </rich:panel>
+
+        <rich:panel header="Your Submitted Forms" style="margin-top:20px;">
+            <rich:dataTable value="#{loginBean.submissions}" var="submission" rendered="#{not empty loginBean.submissions}">
+                <rich:column>
+                    <f:facet name="header">Subject</f:facet>
+                    <h:outputText value="#{submission.subject}" />
+                </rich:column>
+                <rich:column>
+                    <f:facet name="header">Category</f:facet>
+                    <h:outputText value="#{submission.category}" />
+                </rich:column>
+                <rich:column>
+                    <f:facet name="header">Priority</f:facet>
+                    <h:outputText value="#{submission.priority}" />
+                </rich:column>
+                <rich:column>
+                    <f:facet name="header">Created</f:facet>
+                    <h:outputText value="#{submission.createdAt}">
+                        <f:convertDateTime pattern="yyyy-MM-dd HH:mm" />
+                    </h:outputText>
+                </rich:column>
+                <rich:column>
+                    <f:facet name="header">Details</f:facet>
+                    <h:outputText value="#{submission.details}" />
+                </rich:column>
+            </rich:dataTable>
+
+            <h:outputText value="No forms submitted yet." rendered="#{empty loginBean.submissions}" />
+        </rich:panel>
+    </div>
+</h:body>
+</html>

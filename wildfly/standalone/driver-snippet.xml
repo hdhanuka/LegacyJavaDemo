@@ -1,0 +1,3 @@
+<driver name="oracle" module="com.oracle.ojdbc">
+    <driver-class>oracle.jdbc.OracleDriver</driver-class>
+</driver>
